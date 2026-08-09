@@ -1,0 +1,15 @@
+venv/
+env/
+
+__pycache__/
+*.pyc
+
+.env
+
+tars_memory.db
+chroma.sqlite3
+tars_facts_db/
+
+models/
+*.onnx
+*.onnx.json

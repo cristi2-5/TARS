@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="frame">
+
+  <!-- Rail stanga: actiuni rapide -->
+  <aside class="rail rail-left">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">TARS</span>
+    </div>
+
+    <div class="panel-block">
+      <h2 class="block-label">Muzica</h2>
+      <input id="music-input" class="block-input" type="text" placeholder="artist sau melodie...">
+      <button id="music-btn" class="block-btn">Reda pe YouTube</button>
+    </div>
+
+    <div class="panel-block">
+      <h2 class="block-label">Notepad</h2>
+      <textarea id="note-input" class="block-textarea" placeholder="scrie o notita..."></textarea>
+      <button id="note-btn" class="block-btn">Salveaza si deschide</button>
+    </div>
+
+    <p id="action-feedback" class="action-feedback"></p>
+  </aside>
+
+  <!-- Coloana centrala: conversatia -->
+  <main class="main">
+    <div class="indicator-row">
+      <div id="tars-indicator" class="tars-indicator state-idle">
+        <span class="seg"></span><span class="seg"></span><span class="seg"></span>
+        <span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span>
+      </div>
+      <span id="state-label" class="state-label">idle</span>
+    </div>
+
+    <div id="chat-log" class="chat-log">
+      <div class="chat-row tars">
+        <span class="chat-tag">TARS</span>
+        <p class="chat-bubble">Sistemele sunt online. Apasa microfonul sau scrie ceva.</p>
+      </div>
+    </div>
+
+    <form id="chat-form" class="chat-form">
+      <button type="button" id="mic-btn" class="mic-btn" title="Vorbeste cu TARS">
+        <span class="mic-dot"></span>
+      </button>
+      <input id="chat-input" class="chat-input" type="text" placeholder="Scrie-i lui TARS..." autocomplete="off">
+      <button type="submit" class="send-btn">Trimite</button>
+    </form>
+  </main>
+
+  <!-- Rail dreapta: sisteme + status -->
+  <aside class="rail rail-right">
+    <h2 class="block-label">Sisteme</h2>
+    <ul class="systems-list">
+      <li class="system-row"><span class="status-dot dot-on"></span><span>Chat (gpt-oss-20b)</span></li>
+      <li class="system-row"><span class="status-dot dot-on"></span><span>Muzica</span></li>
+      <li class="system-row"><span class="status-dot dot-on"></span><span>Notepad</span></li>
+      <li class="system-row"><span class="status-dot dot-on"></span><span>Cautare curenta</span></li>
+      <li class="system-row"><span class="status-dot dot-on"></span><span>Voce (Piper, local)</span></li>
+    </ul>
+
+    <div class="status-block">
+      <h2 class="block-label">Legatura</h2>
+      <div class="status-row"><span>Server</span><span id="conn-value" class="status-value">verificare...</span></div>
+    </div>
+  </aside>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
